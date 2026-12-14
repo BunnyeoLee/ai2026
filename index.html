@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 현장체험학습 활동지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--navy:#1F3A68;--ink:#1B2B4B;--sub:#556074;--line:#C9D1DE;--tint:#EEF3FB;--accent:#C2571B;--ok:#1E7A4C;--bg:#F6F8FC}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 120px}
+header.top{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+header.top .in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+header.top h1{font-size:17px;margin:0;font-weight:900;flex:1}
+header.top .who{font-size:13px;opacity:.9}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.ghost{border-color:transparent;background:transparent;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.hero{text-align:center;padding:28px 18px}
+.hero .tag{font-size:13px;font-weight:700;color:var(--accent)}
+.hero h2{font-size:26px;margin:6px 0;color:var(--navy);font-weight:900}
+.hero p{margin:0;color:var(--sub);font-size:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--tint);border-radius:10px;font-weight:700;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+.help{font-size:13px;color:var(--sub);font-weight:400}
+input[type=text],input[type=password],input[type=tel],textarea{width:100%;border:1px solid #9AA6BA;border-radius:10px;padding:11px 12px;font-size:16px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #9DB7E6;border-color:var(--navy)}
+.msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:10px;display:none}
+.msg.err{display:block;background:#FDECEA;color:#9B1C1C}
+.msg.info{display:block;background:var(--tint);color:var(--navy)}
+.sec{scroll-margin-top:70px}
+.sec h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 2px;color:var(--navy);font-weight:900}
+.num{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.when{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 4px}
+.q{margin-top:16px}
+.q > .ql{font-weight:700;font-size:15px;margin-bottom:6px;display:block}
+.q .sub{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;background:#fff;cursor:pointer;font-size:15px}
+.opt input{width:20px;height:20px;accent-color:var(--navy);flex:none}
+.opt.block{width:100%;align-items:flex-start}
+.opt.block input{margin-top:2px}
+.safety{background:#FFF7F0;border:1px solid #F1C9A9;border-radius:12px;padding:12px}
+.safety .ql{color:#8A3A0E}
+.rate{width:100%;border-collapse:collapse;font-size:14px}
+.rate th,.rate td{border:1px solid var(--line);padding:8px 4px;text-align:center}
+.rate td:first-child{text-align:left}
+.rate input{width:22px;height:22px;accent-color:var(--navy)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -16px;padding-left:16px;padding-right:16px}
+.nav a{flex:none;font-size:13px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}
+.bar .in{max-width:720px;margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.bar .state{flex:1;font-size:13px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge.done{background:#E3F4EA;color:var(--ok)}
+.badge.wip{background:#FFF1E2;color:#8A3A0E}
+.badge.none{background:#EEF0F4;color:var(--sub)}
+.admin-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stu{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.stu th,.stu td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;white-space:nowrap}
+.stu th{background:var(--tint);color:var(--navy)}
+.stu input{width:20px;height:20px}
+.hidden{display:none!important}
+#print-area{display:none}
+
+/* ---------- 인쇄 ---------- */
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  body{background:#fff}
+  body > *:not(#print-area){display:none!important}
+  #print-area{display:block;font-size:10pt;color:#000}
+  .sheet{page-break-after:always;break-after:page}
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+.sheet h1{font-size:16pt;margin:0;text-align:center}
+.sheet .meta{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #555;margin:8px 0 10px;font-size:10pt}
+.sheet .meta div{padding:4px 6px;border-right:1px solid #999}
+.sheet .meta div:last-child{border-right:0}
+.sheet h2{font-size:11pt;margin:7px 0 3px;padding:3px 6px;background:#E8EDF6;border-left:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .pq{margin:2px 0 4px;break-inside:avoid}
+.sheet .pq b{display:block;font-size:10pt}
+.sheet .pa{border-bottom:1px solid #999;min-height:16px;padding:1px 4px;white-space:pre-wrap;word-break:break-all}
+.sheet table{width:100%;border-collapse:collapse;font-size:9.5pt}
+.sheet td,.sheet th{border:1px solid #777;padding:2px 4px}
+.sheet .sign{text-align:right;margin-top:8px}
+.sheet .body{columns:2;column-gap:7mm}
+.sheet h2{break-after:avoid}
+.sheet table{break-inside:avoid}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>AI 현장체험학습 활동지</h1>
+  <span class="who" id="who"></span>
+  <button class="btn ghost small hidden" id="logoutBtn" type="button">로그아웃</button>
+</div></header>
+
+<main class="wrap">
+  <!-- 로그인 / 회원가입 -->
+  <section id="v-login">
+    <div class="hero">
+      <div class="tag">2026 AI 중점학교 · 부산컴퓨터과학고등학교</div>
+      <h2>AI 현장체험학습 활동지</h2>
+      <p>2026. 12. 17.(목) ~ 18.(금) · 1박 2일 · 서울</p>
+    </div>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabLogin" class="on" role="tab">로그인</button>
+        <button type="button" id="tabJoin" role="tab">처음이에요 (회원가입)</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label class="f" for="uName">이름 <span class="help">(아이디)</span></label>
+        <input type="text" id="uName" autocomplete="username" placeholder="예: 김민수" required>
+        <label class="f" for="uPw">학번 <span class="help">(비밀번호, 숫자만)</span></label>
+        <input type="password" id="uPw" inputmode="numeric" autocomplete="current-password" placeholder="예: 10203" required>
+        <div id="pw2Wrap" class="hidden">
+          <label class="f" for="uPw2">학번 한 번 더</label>
+          <input type="password" id="uPw2" inputmode="numeric" autocomplete="new-password" placeholder="같은 학번을 다시 입력">
+        </div>
+        <div style="margin-top:18px"><button class="btn primary" style="width:100%" id="authBtn" type="submit">로그인</button></div>
+        <div class="msg" id="authMsg" role="alert"></div>
+      </form>
+    </div>
+    <div class="msg" id="cfgMsg"></div>
+  </section>
+
+  <!-- 학생 활동지 -->
+  <section id="v-form" class="hidden">
+    <nav class="nav" id="secNav" aria-label="항목 바로가기"></nav>
+    <form id="sheetForm" novalidate></form>
+  </section>
+
+  <!-- 관리자 -->
+  <section id="v-admin" class="hidden">
+    <div class="card">
+      <h3 style="margin:0 0 6px;color:var(--navy)">학생 활동지 관리</h3>
+      <p class="help" style="margin:0 0 12px" id="adminSummary">불러오는 중…</p>
+      <div class="admin-tools">
+        <button class="btn primary" type="button" id="printAll">전체 인쇄</button>
+        <button class="btn" type="button" id="printSel">선택 인쇄</button>
+        <button class="btn" type="button" id="reload">새로고침</button>
+        <label class="opt" style="min-height:36px;padding:4px 10px"><input type="checkbox" id="onlyDone"> 제출한 학생만 인쇄</label>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table class="stu">
+        <thead><tr><th><input type="checkbox" id="selAll" aria-label="전체 선택"></th><th>반</th><th>번</th><th>이름</th><th>상태</th><th>마지막 저장</th><th></th></tr></thead>
+        <tbody id="stuBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="bar hidden" id="saveBar"><div class="in">
+  <span class="state" id="saveState">저장 전</span>
+  <button class="btn small" type="button" id="saveBtn">저장</button>
+  <button class="btn small accent" type="button" id="submitBtn">제출</button>
+</div></div>
+
+<div id="print-area"></div>
+
+<script>
+/* ================= 활동지 문항 ================= */
+const SECTIONS = [
+  { id: 'info', title: '기본 정보', items: [
+    { id: 'ban', type: 'text', label: '반', short: true, mode: 'numeric' },
+    { id: 'bun', type: 'text', label: '번호', short: true, mode: 'numeric' },
+    { id: 'club', type: 'checks', label: '소속 동아리', options: ['AISW동아리', 'AIoT동아리', '마이크로교육과정동아리', '기타'] },
+    { id: 'clubEtc', type: 'text', label: '기타 동아리 이름 (기타를 고른 경우)' },
+    { id: 'class', type: 'radio', label: '교육 분반', options: ['1분반', '2분반'] }
+  ]},
+  { id: 's1', num: 1, title: '출발 전: 안전 약속과 나의 목표', items: [
+    { id: 'safety', type: 'safety', label: '안전 수칙을 읽고 하나씩 체크해 주세요.', options: [
+      '버스에서는 안전벨트를 매고, 달리는 중에는 자리에서 일어나지 않아요.',
+      '비상시 버스 비상구와 비상 망치 위치를 알고 있어요.',
+      '휴게소·출발·도착 장소에서는 혼자 다니지 않고 정해진 시간까지 돌아와요.',
+      '방문 기관과 체험 장소에서는 안내자의 말씀을 따르고 장비를 조심히 다뤄요.',
+      '숙소에 도착하면 비상구와 대피 경로를 확인하고, 불이 나면 몸을 낮추고 계단으로 대피해요.',
+      '허락 없이 숙소를 벗어나지 않고, 밤에는 정해진 시간에 잠자리에 들어요.',
+      '친구를 놀리거나 괴롭히지 않고, 몸과 마음의 경계를 서로 존중해요.',
+      '몸이 아프거나 다치거나 위험한 일이 생기면 바로 인솔 선생님께 알려요.',
+      '인솔 선생님 연락처를 휴대폰에 저장했어요.'
+    ]},
+    { id: 'goal1', type: 'text', label: '이번 체험학습에서 꼭 알고 싶은 것 ①' },
+    { id: 'goal2', type: 'text', label: '이번 체험학습에서 꼭 알고 싶은 것 ②' },
+    { id: 'pre', type: 'group', label: '방문할 곳 미리 조사하기', help: '인터넷 검색으로 한 줄씩', rows: [
+      { id: 'preGoogleWhat', label: '구글코리아 — 어떤 곳인가요?' }, { id: 'preGoogleQ', label: '구글코리아 — 궁금한 점' },
+      { id: 'preLuxWhat', label: '럭스로보 — 어떤 곳인가요?' }, { id: 'preLuxQ', label: '럭스로보 — 궁금한 점' },
+      { id: 'preMuseumWhat', label: '서울인공지능박물관 — 어떤 곳인가요?' }, { id: 'preMuseumQ', label: '서울인공지능박물관 — 궁금한 점' }
+    ]},
+    { id: 'interest', type: 'checks', label: '지금 나의 관심 분야 (여러 개 가능)', options: ['인공지능(AI)', '로봇', '사물인터넷(IoT)', '네트워크', '클라우드', '게임·앱 개발', '데이터 분석', '아직 잘 모르겠다'] }
+  ]},
+  { id: 's2', num: 2, title: '구글코리아', when: '1일차 · 12월 17일(목) 13:00 ~ 15:00', items: [
+    { id: 'gLecture', type: 'group', label: '특강 「기술이 바꾸는 미래」 핵심 내용 3가지', rows: [
+      { id: 'gLec1', label: '1.' }, { id: 'gLec2', label: '2.' }, { id: 'gLec3', label: '3.' } ]},
+    { id: 'gSee', type: 'area', label: '회사를 둘러보며 눈에 띈 점', help: '사무실 모습, 일하는 분위기, 신기했던 것' },
+    { id: 'gCulture', type: 'area', label: '우리나라 회사와 다르다고 느낀 글로벌 기업 문화' },
+    { id: 'gQ', type: 'text', label: '멘토링 시간에 내가 한 질문', help: '인터뷰 질문지를 참고하세요' },
+    { id: 'gA', type: 'area', label: '멘토님의 답변' }
+  ]},
+  { id: 's3', num: 3, title: '럭스로보', when: '1일차 · 16:00 ~ 17:30', items: [
+    { id: 'lProd', type: 'group', label: '체험한 로봇·제품의 이름과 기능', rows: [
+      { id: 'lProd1', label: '① 이름과 기능' }, { id: 'lProd2', label: '② 이름과 기능' } ]},
+    { id: 'lMade', type: 'text', label: 'AIoT 실습 — 내가 만든 것' },
+    { id: 'lParts', type: 'text', label: 'AIoT 실습 — 사용한 부품 (센서, 모터 등)' },
+    { id: 'lHard', type: 'area', label: 'AIoT 실습 — 어려웠던 점과 해결한 방법' },
+    { id: 'lTerm', type: 'group', label: '용어를 내 말로 설명하기', rows: [
+      { id: 'tAIoT', label: 'AIoT', hint: '힌트: AI + 사물인터넷' },
+      { id: 'tTwin', label: '디지털 트윈', hint: '힌트: 현실의 물건을 컴퓨터 속에 똑같이 만든 것' } ]},
+    { id: 'lCmp', type: 'group', label: '학교 동아리에서 했던 AIoT 활동과 비교하면?', rows: [
+      { id: 'lSame', label: '비슷한 점' }, { id: 'lDiff', label: '다른 점' } ]}
+  ]},
+  { id: 's4', num: 4, title: 'AI·네트워크·클라우드 교육', when: '1일차 · 19:00 ~ 21:00 · 광진경제허브센터', items: [
+    { id: 'cTerm', type: 'group', label: '오늘 배운 용어 정리', rows: [
+      { id: 'tNet', label: '네트워크', hint: '힌트: 컴퓨터끼리 연결되어 정보를 주고받는 것' },
+      { id: 'tCloud', label: '클라우드', hint: '힌트: 인터넷 너머의 컴퓨터를 빌려 쓰는 것' },
+      { id: 'tServer', label: '서버', hint: '힌트: 다른 컴퓨터에 서비스를 제공하는 컴퓨터' },
+      { id: 'tEtc', label: '기타 용어와 뜻' } ]},
+    { id: 'cWhy', type: 'area', label: '챗봇 같은 AI 서비스가 동작하려면 왜 네트워크와 클라우드가 필요할까요?', help: '배운 내용을 바탕으로 2~3문장' },
+    { id: 'cLab', type: 'area', label: '실습한 내용과 결과' }
+  ]},
+  { id: 's5', num: 5, title: '서울인공지능박물관', when: '2일차 · 12월 18일(금) 09:30 ~ 11:30', items: [
+    { id: 'mBest', type: 'group', label: '가장 인상 깊었던 전시·체험 3가지', help: '이름 / 쓰인 AI 기술 / 한 줄 느낌', rows: [
+      { id: 'm1', label: '①' }, { id: 'm2', label: '②' }, { id: 'm3', label: '③' } ]},
+    { id: 'mUse', type: 'area', label: '박물관에서 본 AI 기술 중 우리 생활이나 학교에서 써 보고 싶은 것은?' }
+  ]},
+  { id: 's6', num: 6, title: '정리: 생각 넓히기', items: [
+    { id: 'learn', type: 'group', label: '새롭게 알게 된 사실 3가지', rows: [
+      { id: 'learn1', label: '1.' }, { id: 'learn2', label: '2.' }, { id: 'learn3', label: '3.' } ]},
+    { id: 'idea', type: 'group', label: '오늘 본 기술로 우리 학교·지역의 문제 해결하기', rows: [
+      { id: 'ideaProb', label: '해결하고 싶은 문제' }, { id: 'ideaTech', label: '활용할 기술' }, { id: 'ideaDesc', label: '아이디어 설명', area: true } ]}
+  ]},
+  { id: 's7', num: 7, title: '나의 진로 탐색', items: [
+    { id: 'jobs', type: 'group', label: '이번에 알게 된 AI·SW·로봇 관련 직업', help: '직업 이름 / 하는 일 / 관심 정도(1~5)', rows: [
+      { id: 'job1', label: '①' }, { id: 'job2', label: '②' } ]},
+    { id: 'change', type: 'group', label: '체험학습 전과 후, 나의 생각은 어떻게 달라졌나요?', rows: [
+      { id: 'before', label: '전' }, { id: 'after', label: '후' } ]},
+    { id: 'plan', type: 'area', label: '앞으로 1년 동안 내가 해 볼 일', help: '예: 자격증, 동아리 프로젝트, 대회 참가, 공부할 과목' }
+  ]},
+  { id: 's8', num: 8, title: '스스로 평가하기', items: [
+    { id: 'eval', type: 'rate', levels: ['매우 잘함', '잘함', '보통', '노력 필요'], rows: [
+      '시간을 지키고 안전 수칙을 잘 따랐다', '특강과 교육에 집중해서 참여했다', '멘토링에서 질문하거나 적극적으로 들었다',
+      '실습·체험 활동에 적극적으로 참여했다', '친구들과 서로 도우며 활동했다' ] }
+  ]},
+  { id: 's9', num: 9, title: '소감문', items: [
+    { id: 'review', type: 'area', label: '가장 기억에 남는 장면과 그 이유, 앞으로의 다짐', help: '5줄 이상', big: true }
+  ]}
+];
+
+/* ================= 공통 ================= */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+let session = store.get('aitrip.session'); // {token,name,admin}
+let data = {}; let submitted = false; let dirty = false; let saveTimer = null; let students = [];
+
+async function api(action, payload) {
+  if (!window.API_URL) throw new Error('서버 주소가 아직 설정되지 않았습니다. 선생님께 알려 주세요.');
+  const res = await fetch(window.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action }, payload)) });
+  const out = await res.json();
+  if (!out.ok) {
+    if (/다시 로그인|관리자 로그인이 필요/.test(out.error)) logout();
+    throw new Error(out.error);
+  }
+  return out;
+}
+function show(id) {
+  ['v-login', 'v-form', 'v-admin'].forEach((v) => $('#' + v).classList.toggle('hidden', v !== id));
+  $('#saveBar').classList.toggle('hidden', id !== 'v-form');
+  $('#logoutBtn').classList.toggle('hidden', id === 'v-login');
+  $('#who').textContent = session ? (session.admin ? '관리자' : session.name + ' 학생') : '';
+  window.scrollTo(0, 0);
+}
+function msg(el, text, kind) { el.textContent = text; el.className = 'msg ' + (text ? kind : ''); }
+function logout() { session = null; data = {}; dirty = false; store.del('aitrip.session'); setMode(false); show('v-login'); }
+const fmtTime = (iso) => { if (!iso) return ''; const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+
+/* ================= 로그인 / 회원가입 ================= */
+let joinMode = false;
+function setMode(join) {
+  joinMode = join;
+  $('#tabLogin').classList.toggle('on', !join); $('#tabJoin').classList.toggle('on', join);
+  $('#pw2Wrap').classList.toggle('hidden', !join);
+  $('#authBtn').textContent = join ? '회원가입하고 시작하기' : '로그인';
+  $('#uPw').autocomplete = join ? 'new-password' : 'current-password';
+  msg($('#authMsg'), join ? '이름과 학번으로 가입해요. 학번이 비밀번호가 되니 꼭 기억하세요.' : '', 'info');
+}
+$('#tabLogin').onclick = () => setMode(false);
+$('#tabJoin').onclick = () => setMode(true);
+$('#authForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('#uName').value.replace(/\s+/g, ''); const pw = $('#uPw').value.trim();
+  if (!name || !pw) return msg($('#authMsg'), '이름과 학번을 모두 입력해 주세요.', 'err');
+  if (joinMode) {
+    if (!/^\d{3,10}$/.test(pw)) return msg($('#authMsg'), '학번은 숫자로 입력해 주세요. (예: 10203)', 'err');
+    if (pw !== $('#uPw2').value.trim()) return msg($('#authMsg'), '두 번 입력한 학번이 서로 달라요.', 'err');
+  }
+  const btn = $('#authBtn'); btn.disabled = true; msg($('#authMsg'), '확인 중…', 'info');
+  try {
+    const out = await api(joinMode ? 'signup' : 'login', { name, pw });
+    session = { token: out.token, name: out.name, admin: !!out.admin };
+    store.set('aitrip.session', session);
+    $('#uPw').value = ''; $('#uPw2').value = ''; msg($('#authMsg'), '', '');
+    start();
+  } catch (err) { msg($('#authMsg'), err.message, 'err'); }
+  finally { btn.disabled = false; }
+};
+$('#logoutBtn').onclick = async () => { if (!session.admin && dirty) await saveNow(false); logout(); };
+
+/* ================= 학생 활동지 ================= */
+function field(id, label, opts = {}) {
+  const v = esc(data[id] || '');
+  const ctl = opts.area
+    ? `<textarea id="f_${id}" data-k="${id}" ${opts.big ? 'style="min-height:180px"' : ''}>${v}</textarea>`
+    : `<input type="${opts.mode === 'numeric' ? 'tel' : 'text'}" id="f_${id}" data-k="${id}" value="${v}" ${opts.mode ? 'inputmode="numeric"' : ''} ${opts.short ? 'style="max-width:140px"' : ''}>`;
+  return `<label class="sub" for="f_${id}">${esc(label)}${opts.hint ? ` <span class="help">${esc(opts.hint)}</span>` : ''}</label>${ctl}`;
+}
+function renderForm() {
+  $('#secNav').innerHTML = SECTIONS.map((s) => `<a href="#sec_${s.id}">${s.num ? s.num + '. ' : ''}${esc(s.title.split(':')[0])}</a>`).join('');
+  $('#sheetForm').innerHTML = SECTIONS.map((s) => `
+    <section class="card sec" id="sec_${s.id}">
+      ${s.when ? `<p class="when">${esc(s.when)}</p>` : ''}
+      <h3>${s.num ? `<span class="num">${s.num}</span>` : ''}${esc(s.title)}</h3>
+      ${s.items.map(renderItem).join('')}
+    </section>`).join('');
+}
+function renderItem(it) {
+  const help = it.help ? ` <span class="help">(${esc(it.help)})</span>` : '';
+  switch (it.type) {
+    case 'text': return `<div class="q">${field(it.id, it.label, it).replace('class="sub"', 'class="ql"')}${it.help ? `<span class="help">${esc(it.help)}</span>` : ''}</div>`;
+    case 'area': return `<div class="q"><label class="ql" for="f_${it.id}">${esc(it.label)}${help}</label>${field(it.id, '', { area: true, big: it.big }).replace(/<label[^>]*><\/label>/, '')}</div>`;
+    case 'group': return `<fieldset class="q" style="border:0;padding:0;margin-left:0;margin-right:0"><legend class="ql">${esc(it.label)}${help}</legend>${it.rows.map((r) => field(r.id, r.label, r)).join('')}</fieldset>`;
+    case 'checks': case 'radio': case 'safety': {
+      const cur = it.type === 'radio' ? data[it.id] : (data[it.id] || []);
+      const kind = it.type === 'radio' ? 'radio' : 'checkbox';
+      const opts = it.options.map((o, i) => `<label class="opt ${it.type === 'safety' ? 'block' : ''}"><input type="${kind}" name="${it.id}" value="${esc(o)}" data-k="${it.id}" data-t="${it.type}" ${(kind === 'radio' ? cur === o : cur.includes(o)) ? 'checked' : ''}> <span>${esc(o)}</span></label>`).join('');
+      return `<fieldset class="q ${it.type === 'safety' ? 'safety' : ''}" style="${it.type === 'safety' ? '' : 'border:0;padding:0;margin-left:0;margin-right:0'}"><legend class="ql">${esc(it.label)}</legend><div class="opts">${opts}</div></fieldset>`;
+    }
+    case 'rate': {
+      const cur = data[it.id] || {};
+      return `<div class="q" style="overflow-x:auto"><table class="rate"><thead><tr><th>평가 항목</th>${it.levels.map((l) => `<th>${esc(l)}</th>`).join('')}</tr></thead><tbody>${
+        it.rows.map((r, i) => `<tr><td>${esc(r)}</td>${it.levels.map((l) => `<td><input type="radio" name="${it.id}_${i}" aria-label="${esc(r)} - ${esc(l)}" value="${esc(l)}" data-k="${it.id}" data-t="rate" data-i="${i}" ${cur[i] === l ? 'checked' : ''}></td>`).join('')}</tr>`).join('')
+      }</tbody></table></div>`;
+    }
+  }
+  return '';
+}
+$('#sheetForm').addEventListener('input', onChange);
+$('#sheetForm').addEventListener('change', onChange);
+function onChange(e) {
+  const el = e.target; const k = el.dataset.k; if (!k) return;
+  const t = el.dataset.t;
+  if (t === 'checks' || t === 'safety') data[k] = [...document.querySelectorAll(`input[name="${k}"]:checked`)].map((x) => x.value);
+  else if (t === 'radio') data[k] = el.value;
+  else if (t === 'rate') { data[k] = data[k] || {}; data[k][el.dataset.i] = el.value; }
+  else data[k] = el.value;
+  dirty = true; store.set('aitrip.draft.' + session.name, data);
+  setState('입력 중… (잠시 후 자동 저장)');
+  clearTimeout(saveTimer); saveTimer = setTimeout(() => saveNow(false), 4000);
+}
+function setState(t) { $('#saveState').innerHTML = (submitted ? '<span class="badge done">제출함</span> ' : '') + esc(t); }
+async function saveNow(submit) {
+  clearTimeout(saveTimer);
+  if (!session || session.admin) return;
+  setState(submit ? '제출하는 중…' : '저장하는 중…');
+  try {
+    const out = await api('save', { token: session.token, data, submit });
+    dirty = false; submitted = out.submitted;
+    setState(`${fmtTime(out.savedAt)} 저장됨`);
+    return true;
+  } catch (err) { setState('저장 실패: ' + err.message + ' (휴대폰에는 임시 보관됨)'); return false; }
+}
+$('#saveBtn').onclick = () => saveNow(false);
+$('#submitBtn').onclick = async () => {
+  const safe = (data.safety || []).length; const total = SECTIONS[1].items[0].options.length;
+  if (safe < total && !confirm(`안전 수칙 체크가 ${safe}/${total}개예요. 그래도 제출할까요?`)) return;
+  if (await saveNow(true)) alert('제출했어요! 제출한 뒤에도 고치고 다시 저장할 수 있어요.');
+};
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+async function startStudent() {
+  show('v-form'); setState('불러오는 중…');
+  data = store.get('aitrip.draft.' + session.name) || {};
+  renderForm();
+  try {
+    const out = await api('load', { token: session.token });
+    const local = store.get('aitrip.draft.' + session.name);
+    data = Object.keys(out.data || {}).length ? out.data : (local || {});
+    submitted = out.submitted; renderForm(); setState(Object.keys(out.data || {}).length ? '서버에서 불러옴' : '새 활동지');
+  } catch (err) { setState('불러오기 실패: ' + err.message); }
+}
+
+/* ================= 관리자 ================= */
+async function loadAdmin() {
+  $('#adminSummary').textContent = '불러오는 중…';
+  try {
+    const out = await api('adminList', { token: session.token });
+    students = out.students.sort((a, b) => (+a.ban || 99) - (+b.ban || 99) || (+a.bun || 99) - (+b.bun || 99) || a.name.localeCompare(b.name, 'ko'));
+    const done = students.filter((s) => s.status === '제출').length;
+    const wip = students.filter((s) => s.status === '작성 중').length;
+    $('#adminSummary').textContent = `가입 ${students.length}명 · 제출 ${done}명 · 작성 중 ${wip}명 · 미작성 ${students.length - done - wip}명`;
+    $('#stuBody').innerHTML = students.map((s, i) => {
+      const cls = s.status === '제출' ? 'done' : s.status === '작성 중' ? 'wip' : 'none';
+      return `<tr><td><input type="checkbox" class="pick" data-i="${i}" aria-label="${esc(s.name)} 선택"></td><td>${esc(s.ban)}</td><td>${esc(s.bun)}</td><td><b>${esc(s.name)}</b></td><td><span class="badge ${cls}">${esc(s.status)}</span></td><td>${fmtTime(s.updated)}</td>
+      <td style="white-space:nowrap"><button class="btn small" type="button" data-print="${i}">인쇄</button> <button class="btn small" type="button" data-del="${i}" aria-label="${esc(s.name)} 계정 삭제">삭제</button></td></tr>`;
+    }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--sub)">아직 가입한 학생이 없습니다.</td></tr>';
+  } catch (err) { $('#adminSummary').textContent = '불러오기 실패: ' + err.message; }
+}
+$('#reload').onclick = loadAdmin;
+$('#selAll').onchange = (e) => document.querySelectorAll('.pick').forEach((c) => { c.checked = e.target.checked; });
+$('#stuBody').onclick = async (e) => {
+  const p = e.target.dataset.print, d = e.target.dataset.del;
+  if (p !== undefined) printSheets([students[p]]);
+  if (d !== undefined) {
+    const s = students[d];
+    if (!confirm(`${s.name} 학생의 계정과 활동지를 모두 삭제할까요? 되돌릴 수 없습니다.`)) return;
+    try { await api('adminDelete', { token: session.token, target: s.name }); loadAdmin(); } catch (err) { alert(err.message); }
+  }
+};
+$('#printAll').onclick = () => printSheets(students.filter((s) => !$('#onlyDone').checked || s.status === '제출'));
+$('#printSel').onclick = () => {
+  const list = [...document.querySelectorAll('.pick:checked')].map((c) => students[c.dataset.i]);
+  if (!list.length) return alert('인쇄할 학생을 선택해 주세요.');
+  printSheets(list);
+};
+
+/* ================= 인쇄 ================= */
+const pa = (v) => `<div class="pa">${esc(v || '')}</div>`;
+function printItem(it, d) {
+  switch (it.type) {
+    case 'text': case 'area': return `<div class="pq"><b>${esc(it.label)}</b>${pa(d[it.id])}</div>`;
+    case 'group': return `<div class="pq"><b>${esc(it.label)}</b>${it.rows.map((r) => `<div style="display:flex;gap:6px"><span style="flex:none;min-width:5.5em;font-size:9.5pt">${esc(r.label)}</span><div style="flex:1">${pa(d[r.id])}</div></div>`).join('')}</div>`;
+    case 'radio': return `<div class="pq"><b>${esc(it.label)}</b> ${it.options.map((o) => (d[it.id] === o ? '■ ' : '□ ') + esc(o)).join('　')}</div>`;
+    case 'checks': return `<div class="pq"><b>${esc(it.label)}</b> ${it.options.map((o) => ((d[it.id] || []).includes(o) ? '■ ' : '□ ') + esc(o)).join('　')}</div>`;
+    case 'safety': return `<div class="pq"><b>안전 수칙 확인 (${(d[it.id] || []).length}/${it.options.length})</b><div>${it.options.map((o) => `<div style="font-size:8.5pt">${(d[it.id] || []).includes(o) ? '■' : '□'} ${esc(o)}</div>`).join('')}</div></div>`;
+    case 'rate': { const c = d[it.id] || {}; return `<table><tr><th style="text-align:left">평가 항목</th>${it.levels.map((l) => `<th>${esc(l)}</th>`).join('')}</tr>${it.rows.map((r, i) => `<tr><td>${esc(r)}</td>${it.levels.map((l) => `<td style="text-align:center">${c[i] === l ? '●' : ''}</td>`).join('')}</tr>`).join('')}</table>`; }
+  }
+  return '';
+}
+function sheetHTML(s) {
+  const d = s.data || {};
+  return `<article class="sheet">
+    <h1>AI 교육 현장체험학습 활동지</h1>
+    <div style="text-align:center;font-size:9.5pt">2026학년도 AI 기업 탐방 및 AI 교육 현장체험학습 · 2026. 12. 17.(목) ~ 18.(금)</div>
+    <div class="meta"><div>1학년 ${esc(d.ban || s.ban || '  ')}반 ${esc(d.bun || s.bun || '  ')}번</div><div>이름: <b>${esc(s.name)}</b></div><div>분반: ${esc(d.class || '')}</div><div>상태: ${esc(s.status)}</div></div>
+    <div class="body">${SECTIONS.slice(1).map((sec) => `<h2>${sec.num}. ${esc(sec.title)}${sec.when ? ` <span style="font-weight:400;font-size:9pt">(${esc(sec.when)})</span>` : ''}</h2><div class="psec">${sec.items.map((it) => printItem(it, d)).join('')}</div>`).join('')}</div>
+    <div class="sign" style="text-align:left;font-size:9.5pt">소속 동아리: ${esc([...(d.club || []).filter((c) => c !== '기타'), d.clubEtc].filter(Boolean).join(', '))}</div>
+    <div class="sign">지도교사 확인: ____________ (인)</div>
+  </article>`;
+}
+function printSheets(list) {
+  if (!list.length) return alert('인쇄할 활동지가 없습니다.');
+  $('#print-area').innerHTML = list.map(sheetHTML).join('');
+  setTimeout(() => window.print(), 50);
+}
+
+/* ================= 시작 ================= */
+function start() {
+  if (!session) return show('v-login');
+  if (session.admin) { show('v-admin'); loadAdmin(); } else startStudent();
+}
+if (!window.API_URL) msg($('#cfgMsg'), '아직 서버 주소(config.js)가 설정되지 않았습니다. 선생님 설정이 끝나면 사용할 수 있어요.', 'err');
+setMode(false); start();
+</script>
+</body>
+</html>
