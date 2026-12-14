@@ -1,3 +1,2 @@
-// 구글 Apps Script 웹 앱 주소를 따옴표 안에 붙여 넣으세요.
-// 예: window.API_URL = 'https://script.google.com/macros/s/AKfy.../exec';
-window.API_URL = '';
+// 구글 Apps Script 웹 앱 주소
+window.API_URL = 'https://script.google.com/macros/s/AKfycbzz6Kskwebu3QnhBSDO_38OXx5HeEIt3eShaTJQn_LbavCmFQuCpBWq55ybudLdwde3/exec';
